@@ -244,7 +244,7 @@ export default function MarkingProgress() {
         <div className="flex flex-col gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex gap-2">
             <PauseCircle size={16} className="mt-0.5 shrink-0" />
-            <span>Marking paused. Daily AI limit reached.</span>
+            <span>Marking paused. Daily limit reached.</span>
           </p>
           <button type="button" onClick={handleResume} disabled={resuming} className="shrink-0 font-medium underline disabled:opacity-50">
             {resuming ? 'Resuming...' : 'Resume'}
