@@ -115,7 +115,7 @@ export default function SessionWorkspace() {
               <span className="truncate text-slate-500">{session.courseCode || session.title}</span>
             </nav>
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-              <h2 className="min-w-0 truncate text-lg sm:text-xl font-semibold tracking-tight text-slate-900">{session.title}</h2>
+              <h2 className="min-w-0 break-words text-lg sm:truncate sm:text-xl font-semibold tracking-tight text-slate-900">{session.title}</h2>
               <div className="flex items-center gap-2">
                 {session.courseCode && <Badge tone="slate">{session.courseCode}</Badge>}
                 <Badge tone={session.status === 'ACTIVE' ? 'green' : 'slate'}>{session.status}</Badge>

@@ -187,8 +187,41 @@ export default function MarkingProgress() {
   const percent = total > 0 ? Math.round((markedCount / total) * 100) : 0
 
 
+  // Remark, Edit and Delete for one script, shared by the table and the
+  // phone list.
+  const actions = (s) => (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <button
+        onClick={() => handleRemark(s)}
+        disabled={remarking.has(s.id)}
+        className="flex items-center gap-1 text-xs text-brand-600 hover:text-brand-700 disabled:opacity-50"
+        title="Score again"
+      >
+        <RefreshCw size={12} className={remarking.has(s.id) ? 'animate-spin' : ''} /> {remarking.has(s.id) ? 'Marking...' : 'Remark'}
+      </button>
+      {s.answerCount > 0 && (
+        <button
+          onClick={() => navigate(`/sessions/${sessionId}/results?script=${s.id}`)}
+          className="flex items-center gap-1 text-xs text-slate-500 hover:text-slate-700"
+          title="Edit in Results"
+        >
+          <Pencil size={12} /> Edit
+        </button>
+      )}
+      {user?.role !== 'REVIEWER' && (
+        <button
+          onClick={() => handleDelete(s.id)}
+          className="flex items-center gap-1 text-xs text-rose-500 hover:text-rose-600"
+          title="Delete this submission"
+        >
+          <Trash2 size={12} /> Delete
+        </button>
+      )}
+    </div>
+  )
+
   return (
-    <div className="h-full overflow-y-auto p-6 space-y-6">
+    <div className="h-full overflow-y-auto p-4 space-y-6 sm:p-6">
       <h1 className="text-xl font-semibold text-slate-900">Marking Progress</h1>
 
       {[error, actionError].filter(Boolean).map((msg) => (
@@ -276,7 +309,38 @@ export default function MarkingProgress() {
         />
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+      {/* Phones: one card per script, so nothing is squeezed or cut off. */}
+      <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white sm:hidden">
+        {filtered.map((s) => (
+          <div
+            key={s.id}
+            onClick={() => s.answerCount > 0 && navigate(`/sessions/${sessionId}/results?script=${s.id}`)}
+            className={`space-y-2 px-4 py-3 ${s.answerCount > 0 ? 'cursor-pointer active:bg-slate-50' : ''}`}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2 break-words font-medium text-slate-800">
+                  {s.regNumber || 'Reg number pending'}
+                  {s.duplicateOf?.length > 0 && <Badge tone="amber">Scanned twice</Badge>}
+                </div>
+                <div className="text-xs text-slate-400">{s.studentName || 'Name pending'}</div>
+              </div>
+              <div className="shrink-0 text-right">
+                <div className="text-sm font-semibold text-slate-700">{s.totalScore != null ? s.totalScore : 'N/A'}</div>
+                <div className="text-xs text-slate-400">{timeAgo(s.updatedAt)}</div>
+              </div>
+            </div>
+            <div>
+              <Badge tone={statusTone(s.status)}>{statusLabel(s.status)}</Badge>
+              {s.failReason && <div className="mt-1 text-xs text-rose-500">{s.failReason}</div>}
+            </div>
+            <div onClick={(e) => e.stopPropagation()}>{actions(s)}</div>
+          </div>
+        ))}
+        {filtered.length === 0 && <p className="px-4 py-8 text-center text-sm text-slate-400">No submissions match your search.</p>}
+      </div>
+
+      <div className="hidden overflow-x-auto rounded-xl border border-slate-200 bg-white sm:block">
         <table className="w-full text-left text-sm">
           <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
             <tr>
@@ -303,40 +367,13 @@ export default function MarkingProgress() {
                   <div className="text-xs text-slate-400">{s.studentName || 'Name pending'}</div>
                 </td>
                 <td className="px-4 py-3">
-                  <Badge tone={statusTone(s.status)}>{statusLabel(s.status)}</Badge>
+                  <span className="whitespace-nowrap"><Badge tone={statusTone(s.status)}>{statusLabel(s.status)}</Badge></span>
                   {s.failReason && <div className="mt-1 text-xs text-rose-500">{s.failReason}</div>}
                 </td>
                 <td className="px-4 py-3 text-slate-700">{s.totalScore != null ? s.totalScore : 'N/A'}</td>
-                <td className="px-4 py-3 text-slate-400">{timeAgo(s.updatedAt)}</td>
+                <td className="whitespace-nowrap px-4 py-3 text-slate-400">{timeAgo(s.updatedAt)}</td>
                 <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
-                  <div className="flex items-center gap-3">
-                    <button
-                      onClick={() => handleRemark(s)}
-                      disabled={remarking.has(s.id)}
-                      className="flex items-center gap-1 text-xs text-brand-600 hover:text-brand-700 disabled:opacity-50"
-                      title="Score again"
-                    >
-                      <RefreshCw size={12} className={remarking.has(s.id) ? 'animate-spin' : ''} /> {remarking.has(s.id) ? 'Marking...' : 'Remark'}
-                    </button>
-                    {s.answerCount > 0 && (
-                      <button
-                        onClick={() => navigate(`/sessions/${sessionId}/results?script=${s.id}`)}
-                        className="flex items-center gap-1 text-xs text-slate-500 hover:text-slate-700"
-                        title="Edit in Results"
-                      >
-                        <Pencil size={12} /> Edit
-                      </button>
-                    )}
-                    {user?.role !== 'REVIEWER' && (
-                      <button
-                        onClick={() => handleDelete(s.id)}
-                        className="flex items-center gap-1 text-xs text-rose-500 hover:text-rose-600"
-                        title="Delete this submission"
-                      >
-                        <Trash2 size={12} /> Delete
-                      </button>
-                    )}
-                  </div>
+                  {actions(s)}
                 </td>
               </tr>
             ))}
