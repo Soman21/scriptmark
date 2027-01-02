@@ -179,19 +179,21 @@ describe('Admin lecturers', () => {
   it('shows ID, faculty, department and status, and filters by them', async () => {
     renderAt('/admin')
     fireEvent.click(await screen.findByRole('tab', { name: 'Lecturers' }))
-    expect(screen.getByText('NAU0001')).toBeTruthy()
+    // Phones get a card list and wider screens the table; check the table.
+    const table = () => within(screen.getByRole('table'))
+    expect(table().getByText('NAU0001')).toBeTruthy()
     expect(within(screen.getByRole('table')).getByText('Suspended')).toBeTruthy()
     pick('Faculty', 'Engineering')
     expect(screen.queryByText('Kemi Bello')).toBeNull()
     pick('Department', 'Computer Engineering')
     expect(screen.queryByText('Ifeoma Eze')).toBeNull()
-    expect(screen.getByText('Obinna Nnaji')).toBeTruthy()
+    expect(table().getByText('Obinna Nnaji')).toBeTruthy()
     pick('Department', '')
     pick('Status', 'active')
     expect(screen.queryByText('Obinna Nnaji')).toBeNull()
-    expect(screen.getByText('Ifeoma Eze')).toBeTruthy()
+    expect(table().getByText('Ifeoma Eze')).toBeTruthy()
     handlers['GET /api/admin/lecturers/u1'] = () => [200, lecturerPage(false)]
-    fireEvent.click(screen.getByText('Ifeoma Eze'))
+    fireEvent.click(table().getByText('Ifeoma Eze'))
     await screen.findByText('EEE 501 Exam')
   })
 

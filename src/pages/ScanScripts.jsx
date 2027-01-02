@@ -283,7 +283,7 @@ export default function ScanScripts() {
   }
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex flex-col md:h-full">
       <Topbar title="Scan Student Scripts" />
       {startMarkingPrompt}
 
@@ -293,7 +293,7 @@ export default function ScanScripts() {
         </div>
       )}
 
-      <div className="flex-1 overflow-y-auto p-6">
+      <div className="flex-1 p-4 sm:p-6 md:overflow-y-auto">
         <div className="mx-auto max-w-2xl space-y-6">
             <AttendanceUploadCard
               sessionId={sessionId}
@@ -539,7 +539,7 @@ export default function ScanScripts() {
                         {s.status === 'DIGITIZED' ? <CheckCircle2 size={16} /> : <div className="h-2 w-2 rounded-full bg-current" />}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm text-slate-800 truncate">
+                        <p className="text-sm text-slate-800 break-words sm:truncate">
                           {s.studentName || s.studentIdentifier || 'Unnamed script'}
                         </p>
                         <p className="text-xs text-slate-400">{s.regNumber}</p>

@@ -91,7 +91,7 @@ export default function TranscriptionCheckDialog({ sessionId, token, onClose }) 
             </p>
           )}
           {answer && (
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <div>
                 <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
                   {answer.pages[page] ? (
@@ -128,7 +128,7 @@ export default function TranscriptionCheckDialog({ sessionId, token, onClose }) 
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   rows={14}
-                  className="mt-1 w-full flex-1 rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm leading-relaxed outline-none focus:ring-2 focus:ring-brand-400"
+                  className="min-w-0 mt-1 w-full flex-1 rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm leading-relaxed outline-none focus:ring-2 focus:ring-brand-400"
                 />
               </div>
             </div>

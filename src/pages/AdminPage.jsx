@@ -52,9 +52,9 @@ function StatusRow({ label, ok, detail }) {
   )
 }
 
-function Table({ head, children }) {
+function Table({ head, children, className = '' }) {
   return (
-    <div className="overflow-x-auto">
+    <div className={`overflow-x-auto ${className}`}>
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-slate-200 text-left text-xs font-medium uppercase tracking-wider text-slate-500">
@@ -166,9 +166,9 @@ export default function AdminPage() {
   )
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex flex-col md:h-full">
       <Topbar title="Admin" />
-      <div className="flex-1 space-y-6 overflow-y-auto p-4 sm:p-6">
+      <div className="flex-1 space-y-6 p-4 sm:p-6 md:overflow-y-auto">
         <nav className="flex gap-1 overflow-x-auto" role="tablist">
           {TABS.map((t) => (
             <button
@@ -208,7 +208,7 @@ export default function AdminPage() {
               <Stat label="Scripts" value={data.totals.scripts} />
               <Stat label="Answers marked" value={data.totals.marked} />
             </div>
-            <div className="grid gap-6 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
               <Card title="System status">
                 <ul className="divide-y divide-slate-100">
                   <StatusRow label="Database" ok={data.status.database.ok} detail={`${data.status.database.ms} ms`} />
@@ -275,7 +275,29 @@ export default function AdminPage() {
 
         {data && tab === 'Lecturers' && (
           <Card title="Lecturers" right={<span className="text-sm text-slate-500">{shownLecturers.length}</span>}>
-            <Table head={['ID', 'Name', 'Faculty', 'Department', 'Status', 'Last active', 'Sessions']}>
+            <ul className="divide-y divide-slate-100 md:hidden">
+              {shownLecturers.map((l) => (
+                <li key={l.id}>
+                  <button type="button" onClick={() => navigate(`/admin/lecturers/${l.id}`)} className="w-full px-4 py-3 text-left text-sm hover:bg-slate-50">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="break-words text-slate-800">{l.name}</p>
+                        <p className="break-all text-xs text-slate-500">{l.email}</p>
+                      </div>
+                      <Badge tone={l.suspended ? 'red' : 'green'}>{l.suspended ? 'Suspended' : 'Active'}</Badge>
+                    </div>
+                    <p className="mt-1 text-xs text-slate-500">
+                      <span className="font-mono">{l.lecturerId || ''}</span>
+                      {l.department ? ` · ${l.department}` : ''}
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-400">
+                      {l.lastActiveAt ? timeAgo(l.lastActiveAt) : 'Never'} · {l.sessionsCreated + l.sessionsJoined} sessions
+                    </p>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <Table className="hidden md:block" head={['ID', 'Name', 'Faculty', 'Department', 'Status', 'Last active', 'Sessions']}>
               {shownLecturers.map((l) => (
                 <tr key={l.id} onClick={() => navigate(`/admin/lecturers/${l.id}`)} className="cursor-pointer hover:bg-slate-50">
                   <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs text-slate-600">{l.lecturerId || ''}</td>
@@ -299,7 +321,24 @@ export default function AdminPage() {
 
         {data && tab === 'Sessions' && (
           <Card title="Sessions" right={<span className="text-sm text-slate-500">{data.sessions.length}</span>}>
-            <Table head={['Session', 'Coordinator', 'Scripts', 'Lecturers', 'Status', 'Created']}>
+            <ul className="divide-y divide-slate-100 md:hidden">
+              {data.sessions
+                .filter((s) => match(s.title, s.courseCode, s.coordinator))
+                .map((s) => (
+                  <li key={s.id}>
+                    <button type="button" onClick={() => navigate(`/sessions/${s.id}`)} className="w-full px-4 py-3 text-left text-sm hover:bg-slate-50">
+                      <div className="flex items-start justify-between gap-3">
+                        <p className="min-w-0 break-words text-slate-800">{s.title}</p>
+                        <Badge tone={s.status === 'ACTIVE' ? 'green' : 'slate'}>{s.status === 'ACTIVE' ? 'Active' : s.status === 'DRAFT' ? 'Draft' : 'Completed'}</Badge>
+                      </div>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {s.coordinator} · {s.scripts} scripts · {s.lecturers} lecturers · {date(s.createdAt)}
+                      </p>
+                    </button>
+                  </li>
+                ))}
+            </ul>
+            <Table className="hidden md:block" head={['Session', 'Coordinator', 'Scripts', 'Lecturers', 'Status', 'Created']}>
               {data.sessions
                 .filter((s) => match(s.title, s.courseCode, s.coordinator))
                 .map((s) => (

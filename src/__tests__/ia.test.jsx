@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, waitFor, fireEvent } from '@testing-library/react'
+import { render, screen, waitFor, fireEvent, within } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import { AuthProvider } from '../context/AuthContext.jsx'
 import RequireAuth from '../components/RequireAuth.jsx'
@@ -328,7 +328,8 @@ describe('Session analytics', () => {
     renderAt('/sessions/s1/analytics', null)
     await waitFor(() => expect(screen.getByText('87.5%')).toBeTruthy())
     expect(screen.getByText('Postgraduate')).toBeTruthy()
-    expect(screen.getByText('Review question')).toBeTruthy()
+    // Phones get a card list and wider screens the table; both are in the page.
+    expect(within(screen.getAllByRole('table').at(-1)).getByText('Review question')).toBeTruthy()
   })
 })
 
@@ -621,10 +622,13 @@ describe('Courses', () => {
   it('shows the combined sheet with Absent and saves new weights', async () => {
     routes.unshift(routeFor('/api/courses/results', sheet()), routeFor('/api/courses/weights', sheet()))
     renderCourse()
-    expect(await screen.findByText('Ada Obi')).toBeTruthy()
-    expect(screen.getByText('Absent')).toBeTruthy()
-    expect(screen.getByText('Absent: Test')).toBeTruthy()
-    expect(screen.getByText('Test (30)')).toBeTruthy()
+    await screen.findAllByText('Ada Obi')
+    // Phones get a card list and wider screens the table; check the table.
+    const table = within(screen.getByRole('table'))
+    expect(table.getByText('Ada Obi')).toBeTruthy()
+    expect(table.getByText('Absent')).toBeTruthy()
+    expect(table.getByText('Absent: Test')).toBeTruthy()
+    expect(table.getByText('Test (30)')).toBeTruthy()
     expect(global.fetch.mock.calls[0][0]).toContain('code=ECE432&session=2025%2F2026&semester=First')
 
     fireEvent.change(screen.getByLabelText('Weight for Test'), { target: { value: '20' } })
@@ -645,7 +649,7 @@ describe('Courses', () => {
     routes.unshift(routeFor('/api/courses/results', examOnly), routeFor('/api/sessions/scripts/sx1/caScore', { ok: true }))
     renderCourse()
     expect(await screen.findByText('Entered by hand')).toBeTruthy()
-    const input = screen.getByLabelText('CA for Ada Obi')
+    const input = within(screen.getByRole('table')).getByLabelText('CA for Ada Obi')
     fireEvent.change(input, { target: { value: '25' } })
     fireEvent.blur(input)
     await waitFor(() => {
@@ -694,7 +698,7 @@ describe('Admin page', () => {
     expect(screen.getByText('Not set')).toBeTruthy()
     expect(screen.getByText('Ann created ECE305 Midterm')).toBeTruthy()
     fireEvent.click(screen.getByRole('tab', { name: 'Lecturers' }))
-    expect(screen.getByText('bola@unizik.edu.ng')).toBeTruthy()
+    expect(within(screen.getByRole('table')).getByText('bola@unizik.edu.ng')).toBeTruthy()
   })
 
   it('lets the owner make and remove admins', async () => {

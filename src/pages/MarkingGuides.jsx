@@ -956,7 +956,7 @@ export default function MarkingGuides() {
 
   if (stage === 'choose') {
     return (
-      <div className="flex h-full flex-col">
+      <div className="flex flex-col md:h-full">
         <Topbar title="Marking Guides" />
         <div className="flex-1 flex items-center justify-center p-6">
           <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6">
@@ -1019,7 +1019,7 @@ export default function MarkingGuides() {
                       value={joinCodeInput}
                       onChange={(e) => setJoinCodeInput(e.target.value.toUpperCase())}
                       placeholder="e.g. K3M7QZ"
-                      className="flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm uppercase tracking-widest outline-none focus:ring-2 focus:ring-brand-400"
+                      className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm uppercase tracking-widest outline-none focus:ring-2 focus:ring-brand-400"
                     />
                     <SecondaryButton onClick={handleJoinSession} disabled={joiningSession}>
                       {joiningSession ? 'Joining...' : 'Join'}
@@ -1072,7 +1072,7 @@ export default function MarkingGuides() {
   }
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex flex-col md:h-full">
       <Topbar
         title="Create Marking Guide"
         right={
@@ -1087,13 +1087,13 @@ export default function MarkingGuides() {
         }
       />
 
-      <div className="flex-1 overflow-y-auto p-6 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
+      <div className="flex-1 p-3 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6 sm:p-6 md:overflow-y-auto">
         <div className="space-y-6">
           <button
             onClick={() => setStage('choose')}
-            className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-700"
+            className="flex items-start gap-1.5 text-left text-sm text-slate-500 hover:text-slate-700"
           >
-            <ArrowLeft size={14} /> {currentSession ? `Session: ${currentSession.title}` : 'Change session'}
+            <ArrowLeft size={14} className="mt-0.5 shrink-0" /> {currentSession ? `Session: ${currentSession.title}` : 'Change session'}
           </button>
 
           {(error || successMsg) && (
@@ -1229,13 +1229,13 @@ export default function MarkingGuides() {
                 </p>
               </div>
 
-              <div className="mt-3 flex gap-2">
+              <div className="mt-3 flex flex-col gap-2 sm:flex-row">
                 <input
                   type="email"
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
                   placeholder="colleague@university.edu"
-                  className="flex-1 rounded-lg border border-brand-200 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-400"
+                  className="min-w-0 flex-1 rounded-lg border border-brand-200 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-400"
                 />
                 <SecondaryButton onClick={handleInviteByEmail} disabled={invitingEmail || !inviteEmail.trim()}>
                   {invitingEmail ? 'Sending...' : 'Invite by Email'}
@@ -1245,7 +1245,7 @@ export default function MarkingGuides() {
             </div>
           )}
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
             <p className="text-sm font-semibold text-slate-900">1. Upload Question Paper</p>
             <p className="text-xs text-slate-500 mt-1">
               The questions and marks, printed or otherwise. This always sets the question list fresh, uploading
@@ -1330,7 +1330,7 @@ export default function MarkingGuides() {
             )}
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
             <p className="text-sm font-semibold text-slate-900">2. Upload Marking Guide (optional)</p>
             <p className="text-xs text-slate-500 mt-1">
               A separate answer scheme, if you have one. This always fills in just the missing answers into what's
@@ -1396,7 +1396,7 @@ export default function MarkingGuides() {
           />
           <ReplaceDialog kind={replaceAsk} onCancel={() => setReplaceAsk(null)} onConfirm={confirmReplace} />
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
             <label className="text-xs font-medium uppercase tracking-wide text-slate-500">Subject / Exam Title</label>
             <input
               id="guide-title"
@@ -1414,8 +1414,8 @@ export default function MarkingGuides() {
             const hasSubParts = group.parts.length > 1
 
             return (
-              <div key={group.id} className="rounded-xl border border-slate-200 bg-white p-5 relative">
-                <div className="flex items-center justify-between mb-4">
+              <div key={group.id} className="relative rounded-xl border border-slate-200 bg-white p-3 sm:p-5">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <span className="text-xs font-medium uppercase tracking-wide text-slate-500">Question</span>
                     <input
@@ -1452,7 +1452,7 @@ export default function MarkingGuides() {
 
                 <div className="space-y-4">
                   {group.parts.map((part, i) => (
-                    <div key={part.id} className={hasSubParts ? 'rounded-lg border border-slate-100 bg-slate-50/50 p-4' : ''}>
+                    <div key={part.id} className={hasSubParts ? 'rounded-lg border border-slate-100 bg-slate-50/50 p-3 sm:p-4' : ''}>
                       {hasSubParts && (
                         <div className="flex items-center justify-between mb-2">
                           <span className="text-xs font-semibold text-brand-600">
@@ -1533,7 +1533,7 @@ export default function MarkingGuides() {
                         </div>
                       </div>
 
-                      <div className="mt-3 flex items-center gap-2">
+                      <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1">
                         <input
                           type="checkbox"
                           id={`calc-${part.id}`}
@@ -1544,14 +1544,14 @@ export default function MarkingGuides() {
                         <label htmlFor={`calc-${part.id}`} className="text-sm text-slate-700">
                           Calculation heavy question
                         </label>
-                        <span className="text-xs text-slate-400">
+                        <span className="basis-full pl-6 text-xs text-slate-400 sm:basis-auto sm:flex-1 sm:pl-0">
                           The page image is re read for this question, since handwritten working often reads
                           incorrectly from standard text scanning
                         </span>
                       </div>
 
                       <div className="mt-4">
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <label className="text-sm font-medium text-slate-700">Marking Points</label>
                           <div className="flex items-center gap-4">
                             {part.steps.length > 1 && (
@@ -1598,14 +1598,14 @@ export default function MarkingGuides() {
                             </div>
                             {part.steps.map((step, si) => (
                               <div key={step.id}>
-                                <div className="grid grid-cols-[20px_1fr_20px] items-center gap-2 sm:grid-cols-[20px_1fr_150px_80px_20px]">
+                                <div className="grid grid-cols-[20px_1fr_76px_20px] items-center gap-2 sm:grid-cols-[20px_1fr_150px_80px_20px]">
                                   <span className="text-xs text-slate-400">{si + 1}.</span>
                                   <input
                                     value={step.description}
                                     onChange={(e) => updateStep(group.id, part.id, step.id, 'description', e.target.value)}
                                     placeholder="e.g. Analog signals"
                                     aria-label={`Point ${si + 1}`}
-                                    className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-400"
+                                    className="col-span-2 min-w-0 rounded-lg border sm:col-span-1 border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-400"
                                   />
                                   <button
                                     onClick={() => removeStep(group.id, part.id, step.id)}
@@ -1618,7 +1618,7 @@ export default function MarkingGuides() {
                                     value={step.note || ''}
                                     onChange={(e) => updateStep(group.id, part.id, step.id, 'note', e.target.value)}
                                     aria-label={`Answer form for point ${si + 1}`}
-                                    className={`col-start-2 rounded-lg border px-2 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-400 sm:col-start-auto ${
+                                    className={`col-start-2 min-w-0 rounded-lg border px-2 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-400 sm:col-start-auto ${
                                       step.note ? 'border-brand-200 bg-brand-50 text-brand-700' : 'border-slate-200 bg-white'
                                     }`}
                                   >
@@ -1633,11 +1633,11 @@ export default function MarkingGuides() {
                                     value={step.marks}
                                     onChange={(e) => updateStep(group.id, part.id, step.id, 'marks', e.target.value)}
                                     aria-label={`Marks for point ${si + 1}`}
-                                    className="col-start-2 rounded-lg border border-slate-200 bg-white px-2 py-2 text-right text-sm outline-none focus:ring-2 focus:ring-brand-400 sm:col-start-auto"
+                                    className="col-start-3 min-w-0 rounded-lg border border-slate-200 bg-white px-2 py-2 text-right text-sm outline-none focus:ring-2 focus:ring-brand-400 sm:col-start-auto"
                                   />
                                 </div>
                                 {(step.note || step.diagram) && (
-                                  <div className="ml-7 mt-2 rounded-lg border border-brand-100 bg-white p-3">
+                                  <div className="mt-2 rounded-lg border border-brand-100 bg-white p-3 sm:ml-7">
                                     <label className="text-xs font-semibold uppercase tracking-wide text-slate-400">Guide Diagram</label>
                                     <textarea
                                       rows={2}
@@ -1714,7 +1714,7 @@ export default function MarkingGuides() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
             <div className="flex items-center justify-between mb-3">
               <p className="font-semibold text-sm text-slate-900">Recent Guides</p>
               {recentGuides.length > 5 && (

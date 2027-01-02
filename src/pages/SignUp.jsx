@@ -81,7 +81,7 @@ export default function SignUp() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Dr. Julian Reed"
-                    className="flex-1 text-sm outline-none placeholder:text-slate-400"
+                    className="min-w-0 flex-1 text-sm outline-none placeholder:text-slate-400"
                   />
                 </div>
               </div>
@@ -96,7 +96,7 @@ export default function SignUp() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="j.reed@university.edu"
-                    className="flex-1 text-sm outline-none placeholder:text-slate-400"
+                    className="min-w-0 flex-1 text-sm outline-none placeholder:text-slate-400"
                   />
                 </div>
               </div>
@@ -116,7 +116,7 @@ export default function SignUp() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="At least 8 characters"
-                    className="flex-1 text-sm outline-none placeholder:text-slate-400"
+                    className="min-w-0 flex-1 text-sm outline-none placeholder:text-slate-400"
                   />
                   <button type="button" onClick={() => setShowPassword((s) => !s)} className="text-slate-400">
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}

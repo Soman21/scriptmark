@@ -221,7 +221,7 @@ export default function MarkingProgress() {
   )
 
   return (
-    <div className="h-full overflow-y-auto p-4 space-y-6 sm:p-6">
+    <div className="p-4 space-y-6 sm:p-6 md:h-full md:overflow-y-auto">
       <h1 className="text-xl font-semibold text-slate-900">Marking Progress</h1>
 
       {[error, actionError].filter(Boolean).map((msg) => (

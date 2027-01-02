@@ -18,7 +18,7 @@ export default function DepartmentPicker({ structure, value, onChange, required 
   const faculty = structure?.faculties.find((f) => f.id === facultyId)
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       <div>
         <label htmlFor={`${uid}faculty`} className="text-sm font-medium text-slate-700">
           Faculty

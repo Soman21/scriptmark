@@ -27,7 +27,7 @@ function Row({ label, children }) {
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-slate-100 py-3 text-sm last:border-0">
       <span className="shrink-0 text-slate-500">{label}</span>
-      <span className="min-w-0 truncate text-right text-slate-800">{children}</span>
+      <span className="min-w-0 break-words text-right text-slate-800">{children}</span>
     </div>
   )
 }
@@ -93,7 +93,7 @@ export default function SessionOverview() {
   const semester = [data.academicSession, data.semester].filter(Boolean).join(', ')
 
   return (
-    <div className="h-full overflow-y-auto">
+    <div className="md:h-full md:overflow-y-auto">
       <div className="mx-auto max-w-4xl space-y-4 p-4 sm:p-6">
         {data.joinCode && (
           <div className="flex flex-wrap items-center gap-3 rounded-xl bg-ink-950 p-4 text-white">
@@ -118,7 +118,7 @@ export default function SessionOverview() {
           <Stat label="Marked" value={`${counts.markedPercent}%`} />
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="rounded-xl border border-slate-200 bg-white px-4">
             <Row label="Type">{data.examinationType || 'N/A'}</Row>
             <Row label="Session">{semester || 'N/A'}</Row>
@@ -160,7 +160,7 @@ export default function SessionOverview() {
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold-100 text-xs font-semibold text-gold-700">
                   {initials(p.name)}
                 </span>
-                <div className="min-w-0 flex-1">
+                <div className="min-w-[8rem] flex-1">
                   <p className="truncate text-sm font-medium text-slate-900">{p.name}</p>
                   <p className="text-xs text-gold-700">Join request</p>
                 </div>
@@ -195,7 +195,7 @@ export default function SessionOverview() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-slate-900">{l.name}</p>
-                  <p className="truncate text-xs text-slate-500">
+                  <p className="break-words text-xs text-slate-500">
                     {l.isCoordinator ? 'Coordinator' : l.accessLevel === 'FULL' ? 'Full access' : 'Lecturer'}
                     {' · '}
                     {l.questions.length ? l.questions.join(', ') : 'No questions claimed'}

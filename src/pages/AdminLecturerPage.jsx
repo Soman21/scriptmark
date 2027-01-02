@@ -53,7 +53,7 @@ function SessionList({ sessions, empty, navigate }) {
               onClick={() => navigate(`/sessions/${s.id}`)}
               className="flex w-full items-center justify-between gap-3 px-5 py-3 text-left text-sm hover:bg-slate-50"
             >
-              <span className="min-w-0 truncate text-slate-800">{s.title}</span>
+              <span className="min-w-0 line-clamp-2 text-slate-800 sm:truncate">{s.title}</span>
               <Badge tone={tone}>{label}</Badge>
             </button>
           </li>
@@ -108,9 +108,9 @@ export default function AdminLecturerPage() {
   const l = data?.lecturer
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex flex-col md:h-full">
       <Topbar title="Lecturer" />
-      <div className="flex-1 space-y-6 overflow-y-auto p-4 sm:p-6">
+      <div className="flex-1 space-y-6 p-4 sm:p-6 md:overflow-y-auto">
         <Link to="/admin" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-900">
           <ChevronLeft size={16} /> Admin
         </Link>
@@ -195,7 +195,7 @@ export default function AdminLecturerPage() {
               <Stat label="Answers marked" value={data.stats.answersMarked} />
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
               <Card title="Profile">
                 <div className="divide-y divide-slate-100">
                   <Row label="ScriptMark ID">{l.lecturerId || 'None'}</Row>

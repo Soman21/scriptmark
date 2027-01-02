@@ -1,11 +1,11 @@
 export function StatCard({ icon, label, value, sub, subColor = 'text-slate-500', dark = false }) {
   return (
     <div
-      className={`rounded-xl border p-5 ${
+      className={`rounded-xl border p-3 sm:p-5 ${
         dark ? 'bg-ink-950 border-ink-950 text-white' : 'bg-white border-slate-200'
       }`}
     >
-      <div className="flex items-center gap-2 mb-3">
+      <div className="mb-2 flex items-start gap-2 sm:mb-3 sm:items-center">
         {icon}
         <span className={`text-sm ${dark ? 'text-slate-300' : 'text-slate-500'}`}>{label}</span>
       </div>

@@ -65,7 +65,7 @@ export default function CoordinatorDashboard() {
   const percent = overview.aiMarked ? Math.round((confirmed / overview.aiMarked) * 100) : 0
 
   return (
-    <div className="h-full overflow-y-auto p-6 space-y-6">
+    <div className="p-4 space-y-6 sm:p-6 md:h-full md:overflow-y-auto">
       <div>
         <h1 className="text-xl font-semibold text-slate-900">Coordinator Overview</h1>
         <p className="text-sm text-slate-500">Progress per lecturer.</p>

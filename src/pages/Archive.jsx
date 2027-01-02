@@ -144,7 +144,7 @@ export default function Archive() {
   const pending = scripts.length - reviewed
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex flex-col md:h-full">
       <Topbar
         title="Export Results"
         right={
@@ -163,7 +163,7 @@ export default function Archive() {
         </div>
       )}
 
-      <div className="flex-1 overflow-y-auto p-6 space-y-6">
+      <div className="flex-1 p-4 space-y-6 sm:p-6 md:overflow-y-auto">
         {loading ? (
           <p className="text-sm text-slate-400">Loading results...</p>
         ) : scripts.length === 0 ? (
@@ -183,7 +183,7 @@ export default function Archive() {
               </div>
             )}
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-3 gap-3 sm:gap-4">
               <StatCard icon={<Users size={16} className="text-brand-500" />} label="Total Scripts" value={scripts.length} />
               <StatCard icon={<CheckCircle2 size={16} className="text-emerald-500" />} label="Reviewed" value={reviewed} />
               <StatCard icon={<Clock size={16} className="text-amber-500" />} label="Pending Review" value={pending} />
@@ -203,7 +203,7 @@ export default function Archive() {
               </div>
             )}
 
-            <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 xl:flex-row xl:items-center xl:justify-between">
               <div>
                 <p className="text-sm font-semibold text-slate-900">What goes on the sheet</p>
                 <div className="mt-2 inline-flex rounded-lg border border-slate-200 p-0.5" role="radiogroup" aria-label="What goes on the sheet">
@@ -240,8 +240,8 @@ export default function Archive() {
 
             <MarkedDownloads sessionId={sessionId} sessionTitle={session?.title} token={token} />
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <div className="flex items-center justify-between">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-sm font-semibold text-slate-900">Class List / Attendance</p>
                   <p className="text-xs text-slate-500 mt-1">
@@ -249,7 +249,7 @@ export default function Archive() {
                     reg numbers extracted from it replace guessed ones on matching scripts.
                   </p>
                 </div>
-                <label className="flex shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                <label className="flex shrink-0 cursor-pointer items-center gap-2 self-start rounded-lg border border-slate-200 px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 sm:self-auto">
                   {uploadingRoster ? 'Processing...' : (
                     <>
                       <Upload size={14} /> Upload document
@@ -296,7 +296,44 @@ export default function Archive() {
               )}
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white lg:hidden">
+              {scripts.map((s) => {
+                const ca = caScores[s.id] === '' || caScores[s.id] == null ? null : Number(caScores[s.id])
+                const row = resultRow({ ...s, caScore: ca }, scoresMode)
+                return (
+                  <li key={s.id} className="px-4 py-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="break-words text-sm font-medium text-slate-800">{s.studentName || s.studentIdentifier || 'Unnamed'}</p>
+                        <p className="text-xs text-slate-500">{s.regNumber}</p>
+                      </div>
+                      {scoresMode === 'total' && row.grade && <Badge tone={row.grade === 'F' ? 'red' : 'green'}>{row.grade}</Badge>}
+                    </div>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                      {scoresMode === 'total' && (
+                        <label className="flex items-center gap-2 text-xs text-slate-400">
+                          CA
+                          <input
+                            type="number"
+                            inputMode="decimal"
+                            value={caScores[s.id] ?? ''}
+                            onChange={(e) => updateCaLocal(s.id, e.target.value)}
+                            onBlur={() => saveCaScore(s.id)}
+                            placeholder="Enter"
+                            className="w-20 rounded-lg border border-slate-200 px-2 py-1 text-sm text-slate-800 outline-none focus:ring-2 focus:ring-brand-400"
+                          />
+                        </label>
+                      )}
+                      <span className="text-xs text-slate-400">Exam <span className="text-sm text-slate-700">{row.exam ?? ''}</span></span>
+                      {scoresMode === 'total' && <span className="text-xs text-slate-400">Total <span className="text-sm font-medium text-slate-800">{row.total ?? ''}</span></span>}
+                    </div>
+                    {row.note && <p className="mt-1 text-xs text-amber-700">{row.note}</p>}
+                  </li>
+                )
+              })}
+            </ul>
+
+            <div className="hidden overflow-x-auto rounded-xl border border-slate-200 bg-white lg:block">
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
                   <tr className="text-left text-xs uppercase tracking-wide text-slate-400 border-b border-slate-100">
