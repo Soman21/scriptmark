@@ -106,7 +106,7 @@ export default function SessionWorkspace() {
 
   return (
     <SessionProvider value={{ session, sessionId: session.id, isCoordinator, openAddLecturers: () => setShowAdd(true) }}>
-      <div className="flex h-full flex-col">
+      <div className="flex flex-col md:h-full">
         <header className="shrink-0 border-b border-slate-200 bg-white">
           <div className="px-4 sm:px-6 pt-4">
             <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-xs text-slate-400">
@@ -115,7 +115,7 @@ export default function SessionWorkspace() {
               <span className="truncate text-slate-500">{session.courseCode || session.title}</span>
             </nav>
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-              <h2 className="min-w-0 break-words text-lg sm:truncate sm:text-xl font-semibold tracking-tight text-slate-900">{session.title}</h2>
+              <h2 className="min-w-0 break-words text-lg sm:text-xl lg:truncate font-semibold tracking-tight text-slate-900">{session.title}</h2>
               <div className="flex items-center gap-2">
                 {session.courseCode && <Badge tone="slate">{session.courseCode}</Badge>}
                 <Badge tone={session.status === 'ACTIVE' ? 'green' : 'slate'}>{session.status}</Badge>
@@ -158,7 +158,7 @@ export default function SessionWorkspace() {
           </nav>
         </header>
         <AddLecturersDialog session={session} open={showAdd} onClose={() => setShowAdd(false)} />
-        <div style={{ '--dock': `${dockWidth}px` }} className="relative min-h-0 flex-1 overflow-hidden lg:pr-[var(--dock)]">
+        <div style={{ '--dock': `${dockWidth}px` }} className="relative min-h-0 flex-1 md:overflow-hidden lg:pr-[var(--dock)]">
           <DockContext.Provider value={dock}>
             <Outlet />
           </DockContext.Provider>

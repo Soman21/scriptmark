@@ -108,7 +108,7 @@ export default function CoursePage() {
 
   if (error && !data) {
     return (
-      <div className="flex h-full flex-col">
+      <div className="flex flex-col md:h-full">
         <Topbar title={code} />
         <div className="m-6 flex items-center gap-2 rounded-lg bg-rose-50 p-4 text-sm text-rose-700">
           <AlertCircle size={16} /> {error}
@@ -130,7 +130,7 @@ export default function CoursePage() {
   const examMax = assessments.filter((a) => a.kind === 'EXAM').reduce((s, a) => s + a.weight, 0)
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex flex-col md:h-full">
       <Topbar
         title={course.courseCode}
         right={
@@ -139,7 +139,7 @@ export default function CoursePage() {
           </PrimaryButton>
         }
       />
-      <div className="flex-1 space-y-6 overflow-y-auto p-4 sm:p-6">
+      <div className="flex-1 space-y-6 p-4 sm:p-6 md:overflow-y-auto">
         {subtitle && <p className="text-sm text-slate-500">{subtitle}</p>}
 
         <section className="rounded-xl border border-slate-200 bg-white">
@@ -154,10 +154,12 @@ export default function CoursePage() {
           <ul className="divide-y divide-slate-100">
             {assessments.map((a) => (
               <li key={a.sessionId} className="flex items-center gap-3 px-5 py-3 text-sm">
-                <span className={`w-24 shrink-0 font-medium ${a.kind === 'CA' ? 'text-gold-700' : 'text-brand-700'}`}>{a.type}</span>
-                <Link to={`/sessions/${a.sessionId}`} className="min-w-0 flex-1 truncate text-slate-700 hover:text-brand-600">
-                  {a.title}
-                </Link>
+                <div className="min-w-0 flex-1 sm:flex sm:items-center sm:gap-3">
+                  <span className={`block font-medium sm:w-24 sm:shrink-0 ${a.kind === 'CA' ? 'text-gold-700' : 'text-brand-700'}`}>{a.type}</span>
+                  <Link to={`/sessions/${a.sessionId}`} className="line-clamp-2 text-slate-700 hover:text-brand-600 sm:min-w-0 sm:flex-1 sm:truncate">
+                    {a.title}
+                  </Link>
+                </div>
                 {canEdit ? (
                   <input
                     aria-label={`Weight for ${a.type}`}
@@ -199,7 +201,36 @@ export default function CoursePage() {
           {rows.length === 0 ? (
             <p className="px-5 py-8 text-center text-sm text-slate-400">No scripts yet.</p>
           ) : (
-            <div className="overflow-x-auto">
+            <>
+            <ul className="divide-y divide-slate-100 lg:hidden">
+              {rows.map((r) => (
+                <li key={`${r.regNumber}:${r.name}`} className="px-4 py-3 text-sm">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="break-words font-medium text-slate-800">{r.name}</p>
+                      <p className="text-xs text-slate-500">{r.regNumber}</p>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <p className="font-semibold text-slate-900">{fmt(r.total)}</p>
+                      {r.grade && <p className="text-xs font-semibold text-slate-600">Grade {r.grade}</p>}
+                    </div>
+                  </div>
+                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-400">
+                    {assessments.map((a) => (
+                      <span key={a.sessionId}>
+                        {a.type} ({fmt(a.weight)}) <span className="text-sm text-slate-700"><Cell cell={r.cells[a.sessionId]} /></span>
+                      </span>
+                    ))}
+                    <span className="flex items-center gap-1.5">
+                      CA ({fmt(caMax)}) {canEdit && r.caScriptId ? <CaInput row={r} token={token} onSaved={load} max={caMax} /> : <span className="text-sm text-slate-700">{fmt(r.ca)}</span>}
+                    </span>
+                    <span>Exam ({fmt(examMax)}) <span className="text-sm text-slate-700">{r.exam == null ? '' : fmt(r.exam)}</span></span>
+                  </div>
+                  {r.note && <p className="mt-1 text-xs text-slate-500">{r.note}</p>}
+                </li>
+              ))}
+            </ul>
+            <div className="hidden overflow-x-auto lg:block">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-slate-200 text-left text-xs font-medium uppercase tracking-wider text-slate-500">
@@ -239,6 +270,7 @@ export default function CoursePage() {
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </section>
       </div>

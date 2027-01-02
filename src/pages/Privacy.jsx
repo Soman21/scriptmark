@@ -128,7 +128,7 @@ function Section({ s }) {
       {s.groups && (
         <dl className="mt-5 divide-y divide-slate-100 rounded-2xl border border-slate-200">
           {s.groups.map(([t, d]) => (
-            <div key={t} className="grid gap-1 px-5 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
+            <div key={t} className="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
               <dt className="text-sm font-semibold text-slate-900">{t}</dt>
               <dd className="text-[15px] leading-relaxed text-slate-600">{d}</dd>
             </div>
@@ -162,7 +162,7 @@ export default function Privacy() {
       title="How ScriptMark handles your information."
       intro={`Last updated ${PRIVACY_UPDATED}. Examination scripts carry students' work and names, so we keep what we collect to what marking needs.`}
     >
-      <div className="grid gap-12 lg:grid-cols-[240px_1fr] lg:gap-16">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[240px_1fr] lg:gap-16">
         <nav aria-label="On this page" className="hidden lg:block">
           <div className="sticky top-8">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">On this page</p>

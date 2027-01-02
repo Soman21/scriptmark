@@ -80,7 +80,7 @@ export default function AiAgreementPanel({ sessionId, sessionTitle }) {
               <Metric label="Quadratic kappa" value={num(o.quadraticKappa)} hint={`Cohen's kappa ${num(o.kappa)}`} />
             </div>
 
-            <div className="grid gap-5 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               <div>
                 <p className="mb-2 text-sm font-medium text-slate-900">Pass or fail decision</p>
                 <p className="mb-3 text-xs text-slate-500">Pass is half the question's marks or more, with the lecturer's score as the truth.</p>

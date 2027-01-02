@@ -37,7 +37,7 @@ export default function Analytics() {
   }
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex flex-col md:h-full">
       <Topbar title="Analytics Report" />
 
       {error && (
@@ -46,7 +46,7 @@ export default function Analytics() {
         </div>
       )}
 
-      <div className={`flex-1 overflow-y-auto p-6 pb-24 space-y-6 ${chatOpen ? 'sm:pr-[424px]' : ''}`}>
+      <div className={`flex-1 p-4 pb-24 space-y-6 sm:p-6 sm:pb-24 md:overflow-y-auto ${chatOpen ? 'sm:pr-[424px]' : ''}`}>
         {loading ? (
           <p className="text-sm text-slate-400">Loading analytics...</p>
         ) : !data || data.totalScripts === 0 ? (
@@ -107,23 +107,23 @@ export default function Analytics() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-left text-xs uppercase tracking-wide text-slate-400 border-b border-slate-100">
-                    <th className="px-5 py-3">Question</th>
-                    <th className="px-5 py-3">Responses</th>
-                    <th className="px-5 py-3">Average</th>
+                    <th className="px-3 py-3 sm:px-5">Question</th>
+                    <th className="w-px whitespace-nowrap px-2 py-3 text-right sm:px-5">Responses</th>
+                    <th className="w-px whitespace-nowrap px-3 py-3 text-right sm:px-5">Average</th>
                   </tr>
                 </thead>
                 <tbody>
                   {data.perQuestion.map((q) => (
                     <tr key={`${q.number}${q.subLabel || ''}`} className="border-b border-slate-50">
-                      <td className="px-5 py-3">
+                      <td className="px-3 py-3 sm:px-5">
                         <span className="text-xs font-semibold text-brand-600">
                           Q{q.number}
                           {q.subLabel || ''}
                         </span>
                         <p className="text-sm text-slate-700">{q.text}</p>
                       </td>
-                      <td className="px-5 py-3 text-slate-500">{q.responseCount}</td>
-                      <td className="px-5 py-3">
+                      <td className="px-2 py-3 text-right text-slate-500 sm:px-5">{q.responseCount}</td>
+                      <td className="px-3 py-3 text-right sm:px-5">
                         {q.averagePercent != null ? (
                           <span
                             className={`text-sm font-medium ${

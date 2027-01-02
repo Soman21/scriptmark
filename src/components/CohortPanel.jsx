@@ -74,7 +74,7 @@ export default function CohortPanel({ sessionId }) {
           <Stat label="Range" value={s.min == null ? 'N/A' : `${s.min} to ${s.max}`} />
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div>
             <p className="mb-2 text-sm font-medium text-slate-900">Grade distribution</p>
             <ResponsiveContainer width="100%" height={200}>
@@ -98,7 +98,25 @@ export default function CohortPanel({ sessionId }) {
             Facility is the share of marks the class earned. Discrimination compares the top and bottom 27% of
             students; under 0.2 the question barely separates strong from weak answers.
           </p>
-          <div className="overflow-x-auto">
+          <ul className="divide-y divide-slate-100 lg:hidden">
+            {data.items.map((q) => (
+              <li key={q.question} className="py-2.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <span className="text-xs font-semibold text-brand-600">{q.question}</span>
+                    <p className="line-clamp-2 text-sm text-slate-700">{q.text}</p>
+                  </div>
+                  {q.needsReview && <Badge tone="amber">Review question</Badge>}
+                </div>
+                <dl className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                  <div><dt className="inline text-slate-400">Responses </dt><dd className="inline text-slate-700">{q.responses}</dd></div>
+                  <div><dt className="inline text-slate-400">Facility </dt><dd className="inline text-slate-700">{pct(q.facility)}</dd></div>
+                  <div><dt className="inline text-slate-400">Discrimination </dt><dd className="inline text-slate-700">{q.discrimination == null ? 'Too few scripts' : q.discrimination.toFixed(2)}</dd></div>
+                </dl>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden overflow-x-auto lg:block">
             <table className="w-full min-w-[480px] text-sm">
               <thead>
                 <tr className="text-left text-xs uppercase tracking-wide text-slate-400">

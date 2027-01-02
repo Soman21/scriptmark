@@ -33,7 +33,7 @@ function writePref(key, on) {
 
 function Section({ title, description, children }) {
   return (
-    <section className="grid gap-4 border-b border-slate-200 py-6 last:border-b-0 md:grid-cols-[220px_1fr] md:gap-8">
+    <section className="grid grid-cols-1 gap-4 border-b border-slate-200 py-6 last:border-b-0 md:grid-cols-[220px_1fr] md:gap-8">
       <div>
         <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
         {description && <p className="mt-1 text-xs text-slate-500">{description}</p>}
@@ -167,9 +167,9 @@ export default function Settings() {
   const failure = (msg) => msg && <p className="text-sm text-rose-600">{msg}</p>
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex flex-col md:h-full">
       <Topbar title="Settings" />
-      <div className="flex-1 overflow-y-auto px-4 sm:px-6">
+      <div className="flex-1 px-4 sm:px-6 md:overflow-y-auto">
         <div className="mx-auto max-w-4xl">
           <Section title="Profile" description="How your name appears to other lecturers.">
             <form onSubmit={handleSaveName} className="space-y-3">

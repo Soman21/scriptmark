@@ -146,7 +146,7 @@ export default function AiAssistant() {
   }
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-[calc(100dvh-3rem)] flex-col md:h-full">
       <Topbar
         title="AI Assistant"
         right={
@@ -264,7 +264,7 @@ export default function AiAssistant() {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Ask about a session, a student, or anything else..."
-            className="flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400"
+            className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400"
           />
           {speechSupported && (
             <button

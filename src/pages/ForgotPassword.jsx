@@ -77,7 +77,7 @@ export default function ForgotPassword() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="j.reed@university.edu"
-                      className="flex-1 text-sm outline-none placeholder:text-slate-400"
+                      className="min-w-0 flex-1 text-sm outline-none placeholder:text-slate-400"
                     />
                   </div>
                 </div>
@@ -109,7 +109,7 @@ export default function ForgotPassword() {
                       value={code}
                       onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
                       placeholder="123456"
-                      className="flex-1 text-sm tracking-widest outline-none placeholder:text-slate-400"
+                      className="min-w-0 flex-1 text-sm tracking-widest outline-none placeholder:text-slate-400"
                     />
                   </div>
                 </div>
@@ -125,7 +125,7 @@ export default function ForgotPassword() {
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="At least 8 characters"
-                      className="flex-1 text-sm outline-none placeholder:text-slate-400"
+                      className="min-w-0 flex-1 text-sm outline-none placeholder:text-slate-400"
                     />
                     <button type="button" onClick={() => setShowPassword((s) => !s)} className="text-slate-400">
                       {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}

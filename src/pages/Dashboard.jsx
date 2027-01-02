@@ -27,7 +27,7 @@ export default function Dashboard() {
   const recent = sessions.slice(0, 6)
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex flex-col md:h-full">
       <NewSessionDialog
         open={showNew}
         onClose={() => setShowNew(false)}
@@ -36,7 +36,7 @@ export default function Dashboard() {
       />
       <Topbar title={`Welcome${user ? `, ${user.name.split(' ')[0]}` : ''}`} />
 
-      <div className="flex-1 overflow-y-auto p-6 space-y-6">
+      <div className="flex-1 p-4 space-y-6 sm:p-6 md:overflow-y-auto">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {canManage && (
             <button

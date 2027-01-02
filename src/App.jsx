@@ -73,7 +73,7 @@ function AppLayout({ children }) {
   }
 
   return (
-    <div className="flex h-screen bg-slate-50">
+    <div className="flex min-h-dvh bg-slate-50 md:h-screen">
       <Sidebar
         user={currentUser}
         onSignOut={logout}
@@ -84,7 +84,7 @@ function AppLayout({ children }) {
         bell={bell}
       />
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex h-12 shrink-0 items-center gap-3 border-b border-slate-200 bg-white px-3 md:hidden">
+        <div className="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-3 border-b border-slate-200 bg-white px-3 md:hidden">
           <button
             onClick={() => setMobileOpen(true)}
             className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"
@@ -95,7 +95,7 @@ function AppLayout({ children }) {
           <span className="flex-1 text-[15px] font-semibold tracking-tight text-slate-900">ScriptMark</span>
           <NotificationBell bell={bell} />
         </div>
-        <main className="min-h-0 flex-1 overflow-hidden">{children}</main>
+        <main className="min-h-0 flex-1 md:overflow-hidden">{children}</main>
       </div>
       <ProfilePrompt />
     </div>

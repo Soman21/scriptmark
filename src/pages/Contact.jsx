@@ -35,7 +35,7 @@ export default function Contact() {
       title="Let's talk about marking at your institution."
       intro="Whether you want to try ScriptMark on one course, run a pilot across a department, or just ask a question, write to us and you will hear back from the person who builds it."
     >
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
         <div className="space-y-5">
           <a
             href={`mailto:${CONTACT.email}`}

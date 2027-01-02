@@ -124,7 +124,7 @@ export default function MyQueue() {
 
 
   return (
-    <div className={`h-full overflow-y-auto p-6 pb-24 space-y-6 ${chatOpen ? 'sm:pr-[424px]' : ''}`}>
+    <div className={`p-4 pb-24 space-y-6 sm:p-6 sm:pb-24 md:h-full md:overflow-y-auto ${chatOpen ? 'sm:pr-[424px]' : ''}`}>
       <div>
         <h1 className="text-xl font-semibold text-slate-900">My Marking Queue</h1>
         <p className="text-sm text-slate-500">Questions assigned to you in this session</p>

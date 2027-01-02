@@ -189,7 +189,7 @@ export default function ClaimQuestions() {
   }
 
   return (
-    <div className={`h-full overflow-y-auto p-6 pb-24 space-y-6 ${chatOpen ? 'sm:pr-[424px]' : ''}`}>
+    <div className={`p-4 pb-24 space-y-6 sm:p-6 sm:pb-24 md:h-full md:overflow-y-auto ${chatOpen ? 'sm:pr-[424px]' : ''}`}>
       <h1 className="text-xl font-semibold text-slate-900">Claim Questions</h1>
 
       {questionPaperUrl && (
@@ -252,9 +252,9 @@ export default function ClaimQuestions() {
           </p>
           <div className="space-y-2">
             {pendingRequests.map((r) => (
-              <div key={r.id} className="flex items-center justify-between rounded-lg bg-white px-3 py-2">
-                <span className="text-sm text-slate-700">
-                  {r.name} <span className="text-slate-400">{r.email}</span>
+              <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white px-3 py-2">
+                <span className="min-w-0 break-words text-sm text-slate-700">
+                  {r.name} <span className="break-all text-slate-400">{r.email}</span>
                 </span>
                 <div className="flex items-center gap-2">
                   <button

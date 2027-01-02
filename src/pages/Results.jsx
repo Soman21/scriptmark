@@ -335,7 +335,7 @@ export default function Results() {
     : []
 
   return (
-    <div className="flex h-full">
+    <div className="flex md:h-full">
     <div ref={mainRef} className="flex min-w-0 flex-1 flex-col">
       <Topbar
         title="Review Suggested Scores"
@@ -381,7 +381,7 @@ export default function Results() {
         </div>
       )}
 
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 md:overflow-y-auto">
         {loading ? (
           <p className="p-6 text-sm text-slate-400">Loading scripts...</p>
         ) : scripts.length === 0 ? (
@@ -391,7 +391,7 @@ export default function Results() {
         ) : (
           <div className="flex min-h-full flex-col">
             {/* Script navigator: who this is, where they are in the pile, and a jump list */}
-            <div className="sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur sm:px-6">
+            <div className="z-10 flex flex-wrap items-center gap-3 border-b md:sticky md:top-0 border-slate-200 bg-white/95 px-4 py-3 backdrop-blur sm:px-6">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <StudentInfo
@@ -509,7 +509,7 @@ export default function Results() {
                     )}
                   </button>
                   {currentPages.length > 1 && (
-                    <div className="mt-2 flex items-center justify-between">
+                    <div className="mt-2 flex items-center justify-between gap-1">
                       <button
                         onClick={() => setPageIndex((i) => Math.max(0, i - 1))}
                         disabled={pageIndex === 0}
@@ -518,7 +518,7 @@ export default function Results() {
                       >
                         <ChevronLeft size={16} />
                       </button>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-1">
                         {currentPages.map((_, i) => (
                           <button
                             key={i}

@@ -347,7 +347,7 @@ export default function BulkUploadPanel({ sessionId, onScriptsCreated, onDone, e
 
           {!groups ? (
             <>
-              <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="How to split">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup" aria-label="How to split">
                 {MODES.map((m) => (
                   <label
                     key={m.id}

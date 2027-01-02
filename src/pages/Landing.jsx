@@ -220,7 +220,7 @@ function HeroMockup() {
               </div>
               <span className="hidden text-[10px] text-slate-400 sm:block">Script 12 of 46</span>
             </div>
-            <div className="grid gap-3 p-3 sm:grid-cols-[1fr_1.1fr] sm:p-4">
+            <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-[1fr_1.1fr] sm:p-4">
               <div className="h-56 sm:h-72">
                 <ScriptPage />
               </div>
@@ -780,7 +780,7 @@ export default function Landing() {
                 </div>
               </div>
               {COMPARE.map(([area, before, after]) => (
-                <div key={area} className="grid gap-2 border-b border-slate-100 px-5 py-5 last:border-b-0 md:grid-cols-[1fr_1.2fr_1.2fr] md:gap-0 md:p-0">
+                <div key={area} className="grid grid-cols-1 gap-2 border-b border-slate-100 px-5 py-5 last:border-b-0 md:grid-cols-[1fr_1.2fr_1.2fr] md:gap-0 md:p-0">
                   <div className="font-display font-semibold text-slate-950 md:px-6 md:py-5">{area}</div>
                   <div className="flex items-start gap-2.5 text-[15px] text-slate-500 md:px-6 md:py-5">
                     <XCircle size={17} className="mt-0.5 shrink-0 text-slate-300" /> {before}
@@ -798,7 +798,7 @@ export default function Landing() {
       {/* Value pillars */}
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
-          <div className="grid gap-14 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
             <Reveal>
               <SectionHeading
                 eyebrow="Built for lecturers"
@@ -813,7 +813,7 @@ export default function Landing() {
                 Start marking <ArrowRight size={16} />
               </Link>
             </Reveal>
-            <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2">
               {PILLARS.map(({ icon: Icon, title, text }, i) => (
                 <Reveal key={title} delay={i * 80}>
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500 text-white shadow-lg shadow-brand-500/25">
@@ -910,7 +910,7 @@ export default function Landing() {
             ]}
             visual={
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-sm">
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="h-64">
                     <ScriptPage compact />
                   </div>

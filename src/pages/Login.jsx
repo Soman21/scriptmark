@@ -118,7 +118,7 @@ export default function Login() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="j.reed@university.edu"
-                      className="flex-1 text-sm outline-none placeholder:text-slate-400"
+                      className="min-w-0 flex-1 text-sm outline-none placeholder:text-slate-400"
                     />
                   </div>
                 </div>
@@ -138,7 +138,7 @@ export default function Login() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Your password"
-                      className="flex-1 text-sm outline-none placeholder:text-slate-400"
+                      className="min-w-0 flex-1 text-sm outline-none placeholder:text-slate-400"
                     />
                     <button type="button" onClick={() => setShowPassword((s) => !s)} className="text-slate-400">
                       {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
